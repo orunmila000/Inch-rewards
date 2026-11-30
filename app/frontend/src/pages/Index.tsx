@@ -134,15 +134,28 @@ export default function Index() {
     setSubmitting(true);
     try {
       const data = await api.access(name, password, country);
+      if (!data?.token) {
+        throw new Error('The sign-in service did not return a valid session. Please try again.');
+      }
+
+      // Do not trust the optional account object in the access response for routing.
+      // Resolve the signed-in identity from the authenticated session endpoint instead.
       setToken(data.token);
+      const session = await api.session();
+      const account = session?.account;
+      if (!account || (account.role !== 'admin' && account.role !== 'user')) {
+        clearSession();
+        throw new Error('Your account details could not be loaded. Please sign in again.');
+      }
+
       setPendingCountry(country);
       void enableDeviceNotifications();
       toast.success(
         data.created
           ? `Account created. Welcome to ${BRAND}.`
-          : `Welcome back, ${data.account.username}.`
+          : `Welcome back, ${account.username || name}.`
       );
-      navigate(data.account.role === 'admin' ? '/console' : '/dashboard', { replace: true });
+      navigate(account.role === 'admin' ? '/console' : '/dashboard', { replace: true });
     } catch (err) {
       setError(errorText(err, 'We could not open your account. Please try again.'));
     } finally {
