@@ -215,7 +215,7 @@ export function isAuthError(error: unknown): boolean {
   return status === 401 || status === 403;
 }
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://inch-rewards-api.onrender.com').replace(/\\/+$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://inch-rewards-api.onrender.com').replace(/\/+$/, '');
 
 async function post<T>(path: string, data: Record<string, unknown> = {}): Promise<T> {
   let response: Response;
