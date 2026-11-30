@@ -1,6 +1,6 @@
 /**
- * Typed client for the 1inch Reward portal API plus session, currency, push and
- * format helpers. Every backend call goes through the web-sdk apiCall bridge.
+ * Typed client for the 1inch Reward portal's own backend, session, currency,
+ * push and format helpers. Requests use the app-owned HTTP API.
  */
 const TOKEN_KEY = 'reward.session.token';
 const SEEN_NOTIFICATION_KEY = 'reward.notify.lastId';
