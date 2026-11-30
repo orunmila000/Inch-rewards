@@ -2,10 +2,6 @@
  * Typed client for the 1inch Reward portal API plus session, currency, push and
  * format helpers. Every backend call goes through the web-sdk apiCall bridge.
  */
-import { createClient } from '@metagptx/web-sdk';
-
-export const client = createClient();
-
 const TOKEN_KEY = 'reward.session.token';
 const SEEN_NOTIFICATION_KEY = 'reward.notify.lastId';
 const REGION_KEY = 'reward.region.country';
@@ -219,13 +215,34 @@ export function isAuthError(error: unknown): boolean {
   return status === 401 || status === 403;
 }
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://inch-rewards-api.onrender.com').replace(/\\/+$/, '');
+
 async function post<T>(path: string, data: Record<string, unknown> = {}): Promise<T> {
-  const response = await client.apiCall.invoke({
-    url: `/api/v1/portal/${path}`,
-    method: 'POST',
-    data,
-  });
-  return response.data as T;
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/api/v1/portal/${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      credentials: 'omit',
+      body: JSON.stringify(data),
+    });
+  } catch {
+    throw new Error('Could not connect to the account service. Please check your connection and try again.');
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  const payload = contentType.includes('application/json') ? await response.json().catch(() => null) : null;
+  if (!response.ok) {
+    const detail = payload && typeof payload.detail === 'string' ? payload.detail : `Account service returned HTTP ${response.status}.`;
+    const error = new Error(detail) as Error & { status: number; data: unknown };
+    error.status = response.status;
+    error.data = payload;
+    throw error;
+  }
+  if (!payload || typeof payload !== 'object') {
+    throw new Error('The account service returned an invalid response. Please try again.');
+  }
+  return payload as T;
 }
 
 async function authed<T>(path: string, data: Record<string, unknown> = {}): Promise<T> {
