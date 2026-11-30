@@ -1,6 +1,6 @@
 /* 1inch Reward service worker: offline shell, push delivery, notification clicks. */
 
-const CACHE_NAME = '1inch-reward-shell-v4';
+const CACHE_NAME = '1inch-reward-shell-v5';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/offline.html'];
 
 self.addEventListener('install', (event) => {
