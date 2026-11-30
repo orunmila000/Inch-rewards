@@ -100,7 +100,13 @@ export default function Index() {
       try {
         const data = await api.session();
         if (cancelled) return;
-        navigate(data.account.role === 'admin' ? '/console' : '/dashboard', { replace: true });
+        const account = data?.account;
+        if (!account || (account.role !== 'admin' && account.role !== 'user')) {
+          clearSession();
+          setChecking(false);
+          return;
+        }
+        navigate(account.role === 'admin' ? '/console' : '/dashboard', { replace: true });
       } catch {
         clearSession();
         if (!cancelled) setChecking(false);
