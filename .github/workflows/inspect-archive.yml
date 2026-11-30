@@ -1,4 +1,4 @@
-name: Inspect and extract Inch Rewards archive
+name: Inspect and publish Inch Rewards source
 
 on:
   push:
@@ -9,32 +9,55 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  inspect:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
-      - name: Extract existing project archive
+      - name: Extract and verify project
         shell: bash
         run: |
           set -euo pipefail
           test -f "1inch Reward.zip"
-          mkdir -p extracted
-          unzip -q "1inch Reward.zip" -d extracted
-          echo "## Archive inventory" >> "$GITHUB_STEP_SUMMARY"
-          find extracted -maxdepth 4 -type f | sort | head -300 >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p /tmp/inch-extract
+          unzip -q "1inch Reward.zip" -d /tmp/inch-extract
+          test -f /tmp/inch-extract/app/backend/main.py
+          test -f /tmp/inch-extract/app/frontend/package.json
+          rm -rf app
+          mkdir -p app
+          rsync -a --exclude='backend/logs/' --exclude='uploads/' /tmp/inch-extract/app/ app/
+          test -f app/backend/main.py
+          test -f app/frontend/package.json
+          echo "## Extracted application inventory" >> "$GITHUB_STEP_SUMMARY"
+          find app -maxdepth 4 -type f | sort | head -300 >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "## Project manifests" >> "$GITHUB_STEP_SUMMARY"
-          find extracted -type f \( -name package.json -o -name pnpm-lock.yaml -o -name yarn.lock -o -name package-lock.json -o -name requirements.txt -o -name pyproject.toml -o -name Dockerfile -o -name render.yaml -o -name vite.config.* -o -name next.config.* \) -print >> "$GITHUB_STEP_SUMMARY"
+          echo "## Runtime manifests" >> "$GITHUB_STEP_SUMMARY"
+          find app -type f \( -name package.json -o -name pnpm-lock.yaml -o -name requirements.txt -o -name Dockerfile \) -print >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload extracted source for deployment inspection
+      - name: Commit extracted source for Render
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Extract Inch Rewards application source"
+            git push
+          fi
+
+      - name: Upload extracted source artifact
         uses: actions/upload-artifact@v4
         with:
-          name: inch-rewards-extracted-source
-          path: extracted/
+          name: inch-rewards-source
+          path: app/
           if-no-files-found: error
           retention-days: 7
