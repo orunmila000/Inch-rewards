@@ -1,0 +1,18 @@
+{
+    "title": "app_settings",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "setting_key": {
+            "type": "string"
+        },
+        "setting_value": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "setting_key"
+    ]
+}

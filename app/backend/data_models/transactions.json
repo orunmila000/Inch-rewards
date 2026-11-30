@@ -1,0 +1,49 @@
+{
+    "title": "transactions",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "account_id": {
+            "type": "integer"
+        },
+        "reference": {
+            "type": "string",
+            "description": "human readable reference code"
+        },
+        "kind": {
+            "type": "string",
+            "description": "income, withdrawal, deposit or adjustment"
+        },
+        "amount": {
+            "type": "number"
+        },
+        "status": {
+            "type": "string",
+            "description": "completed, pending, declined"
+        },
+        "method": {
+            "type": "string",
+            "description": "withdrawal or deposit method name"
+        },
+        "destination": {
+            "type": "string",
+            "description": "account details entered by the user"
+        },
+        "note": {
+            "type": "string",
+            "description": "label shown to the user"
+        },
+        "support_message": {
+            "type": "string",
+            "description": "message written by support for this transaction"
+        }
+    },
+    "required": [
+        "account_id",
+        "kind",
+        "amount",
+        "status"
+    ]
+}

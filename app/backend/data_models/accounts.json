@@ -1,0 +1,55 @@
+{
+    "title": "accounts",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "username": {
+            "type": "string"
+        },
+        "username_lower": {
+            "type": "string"
+        },
+        "secret_digest": {
+            "type": "string"
+        },
+        "role": {
+            "type": "string"
+        },
+        "balance": {
+            "type": "number"
+        },
+        "ip_address": {
+            "type": "string"
+        },
+        "last_ip": {
+            "type": "string"
+        },
+        "user_agent": {
+            "type": "string"
+        },
+        "status": {
+            "type": "string"
+        },
+        "last_seen_at": {
+            "type": "string"
+        },
+        "country": {
+            "type": "string"
+        },
+        "currency": {
+            "type": "string"
+        },
+        "nudged_at": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "id",
+        "username",
+        "username_lower",
+        "secret_digest",
+        "role"
+    ]
+}

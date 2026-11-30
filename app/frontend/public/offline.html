@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1inch Reward — offline</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0e1218;
+        color: #f1f4f8;
+        font-family: 'Sora', system-ui, -apple-system, sans-serif;
+        padding: 24px;
+      }
+      .card {
+        max-width: 340px;
+        text-align: center;
+      }
+      .dot {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        margin: 0 auto 20px;
+        background: linear-gradient(150deg, #1ea7e8, #12648f);
+      }
+      h1 { font-size: 20px; margin: 0 0 10px; }
+      p { color: #97a1b0; font-size: 15px; line-height: 1.6; margin: 0 0 22px; }
+      button {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 22px;
+        background: #1ea7e8;
+        color: #0b1017;
+        font-weight: 600;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="dot"></div>
+      <h1>You are offline</h1>
+      <p>
+        1inch Reward needs a connection to load your balance and support chat. Your
+        installed app will pick up where you left off once you reconnect.
+      </p>
+      <button onclick="location.reload()">Try again</button>
+    </div>
+  </body>
+</html>

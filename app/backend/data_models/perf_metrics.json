@@ -1,0 +1,29 @@
+{
+    "title": "perf_metrics",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "account_id": {
+            "type": "integer"
+        },
+        "path": {
+            "type": "string"
+        },
+        "metric": {
+            "type": "string"
+        },
+        "value": {
+            "type": "number"
+        },
+        "device": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "id",
+        "metric",
+        "value"
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "title": "notifications",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "audience": {
+            "type": "string",
+            "description": "user, admin or broadcast"
+        },
+        "account_id": {
+            "type": "integer",
+            "description": "0 when the notification is not tied to one account"
+        },
+        "title": {
+            "type": "string"
+        },
+        "body": {
+            "type": "string"
+        },
+        "kind": {
+            "type": "string",
+            "description": "visit, signin, chat, balance, withdrawal or broadcast"
+        },
+        "is_read": {
+            "type": "boolean"
+        },
+        "link": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "audience",
+        "title",
+        "body"
+    ]
+}

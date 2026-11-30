@@ -1,0 +1,35 @@
+{
+    "title": "chat_threads",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "account_id": {
+            "type": "integer"
+        },
+        "username": {
+            "type": "string"
+        },
+        "status": {
+            "type": "string",
+            "description": "open or closed"
+        },
+        "last_message": {
+            "type": "string"
+        },
+        "last_message_at": {
+            "type": "string"
+        },
+        "unread_support": {
+            "type": "integer"
+        },
+        "unread_user": {
+            "type": "integer"
+        }
+    },
+    "required": [
+        "account_id",
+        "status"
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "title": "visitor_logs",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "ip_address": {
+            "type": "string"
+        },
+        "account_id": {
+            "type": "integer"
+        },
+        "username": {
+            "type": "string"
+        },
+        "user_agent": {
+            "type": "string"
+        },
+        "event": {
+            "type": "string",
+            "description": "visit, signup or signin"
+        },
+        "path": {
+            "type": "string"
+        },
+        "visit_count": {
+            "type": "integer"
+        },
+        "last_seen_at": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "ip_address",
+        "event"
+    ]
+}

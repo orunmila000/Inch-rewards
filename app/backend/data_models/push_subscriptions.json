@@ -1,0 +1,30 @@
+{
+    "title": "push_subscriptions",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "account_id": {
+            "type": "integer"
+        },
+        "role": {
+            "type": "string"
+        },
+        "endpoint": {
+            "type": "string"
+        },
+        "p256dh": {
+            "type": "string"
+        },
+        "auth_secret": {
+            "type": "string"
+        },
+        "user_agent": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "endpoint"
+    ]
+}

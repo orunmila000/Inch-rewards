@@ -1,0 +1,1 @@
+import"./ui-vendor-C8-rxL4J.js";

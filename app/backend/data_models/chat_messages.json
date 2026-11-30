@@ -1,0 +1,33 @@
+{
+    "title": "chat_messages",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "thread_id": {
+            "type": "integer"
+        },
+        "account_id": {
+            "type": "integer"
+        },
+        "sender": {
+            "type": "string",
+            "description": "user or support"
+        },
+        "body": {
+            "type": "string"
+        },
+        "image_bucket": {
+            "type": "string"
+        },
+        "image_key": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "thread_id",
+        "account_id",
+        "sender"
+    ]
+}

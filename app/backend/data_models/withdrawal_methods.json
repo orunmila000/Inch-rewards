@@ -1,0 +1,50 @@
+{
+    "title": "withdrawal_methods",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "name": {
+            "type": "string"
+        },
+        "kind": {
+            "type": "string"
+        },
+        "field_label": {
+            "type": "string"
+        },
+        "field_hint": {
+            "type": "string"
+        },
+        "address_label": {
+            "type": "string"
+        },
+        "address_value": {
+            "type": "string"
+        },
+        "instructions": {
+            "type": "string"
+        },
+        "icon_key": {
+            "type": "string"
+        },
+        "deposit_enabled": {
+            "type": "boolean"
+        },
+        "withdraw_enabled": {
+            "type": "boolean"
+        },
+        "enabled": {
+            "type": "boolean"
+        },
+        "sort_order": {
+            "type": "integer"
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "kind"
+    ]
+}
