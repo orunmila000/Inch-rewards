@@ -30,7 +30,7 @@ services:
     name: inch-rewards
     runtime: static
     rootDir: app/frontend
-    buildCommand: npm install && npm run build
+    buildCommand: pnpm install --no-frozen-lockfile && pnpm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_API_BASE_URL
