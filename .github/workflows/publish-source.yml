@@ -1,0 +1,50 @@
+name: Publish extracted Inch Rewards source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "1inch Reward.zip"
+      - ".github/workflows/publish-source.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract application source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "1inch Reward.zip"
+          mkdir -p /tmp/inch-extract
+          unzip -q "1inch Reward.zip" -d /tmp/inch-extract
+          test -d /tmp/inch-extract/app/backend
+          test -d /tmp/inch-extract/app/frontend
+          rm -rf app
+          mkdir -p app
+          rsync -a --exclude='backend/logs/' --exclude='uploads/' /tmp/inch-extract/app/ app/
+          test -f app/backend/main.py
+          test -f app/frontend/package.json
+
+      - name: Commit extracted source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Extract Inch Rewards application source"
+            git push
+          fi
